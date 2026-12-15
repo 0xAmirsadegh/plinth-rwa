@@ -19,7 +19,8 @@ export function Income() {
   const now = Math.floor(useNow(1000) / 1000);
 
   const ownership = property.totalSupply > 0n ? (Number(investor.shares) * 100) / Number(property.totalSupply) : 0;
-  const nextPayout = 3600 - (now % 3600);
+  // Netlify runs the hourly job about a minute after the hour (UTC).
+  const nextPayout = 3600 - ((now - 60) % 3600);
   const perShareMonth = property.totalSupply > 0n ? (PROPERTY.monthlyRent * 1e6) / Number(property.totalSupply) : 0;
   const yourMonth = perShareMonth * Number(investor.shares);
   const locked = investor.lockedUntil > now;
@@ -56,7 +57,7 @@ export function Income() {
           <h3>Rental income</h3>
           <p className="muted">
             Paid in cUSD to every shareholder, pro rata. Demo clock: one month's rent ({PROPERTY.monthlyRent} cUSD) is
-            paid every hour. Next payout in {duration(nextPayout)}.
+            paid every hour. Next payout in about {duration(nextPayout)}.
           </p>
         </header>
         <p className="claimable">

@@ -123,6 +123,20 @@ All contracts are verified on Basescan and Sourcify.
 
 Offering: 8,000 shares at 5 cUSD, open for 365 days. The issuer's treasury holds the other 2,000 shares. The first month's rent (300 cUSD) was [distributed at deployment](https://sepolia.basescan.org/tx/0xe683419f340728c8085c7ba006f50ad660c001de2f98fa85e57e35eb14dbb0fc).
 
+### End to end on-chain
+
+A fresh wallet going through the live dApp:
+
+| Step | Transaction |
+|---|---|
+| Demo KYC with the blocked jurisdiction (code 999): registered, but the token refuses to issue shares to it | [`0xafff26f0…44e5`](https://sepolia.basescan.org/tx/0xafff26f03d34360ecbc6212491c484ceb091f6eefa10b26c2172d3fc531a44e5) |
+| Demo KYC again, for Canada | [`0x21a215a7…7d5f`](https://sepolia.basescan.org/tx/0x21a215a755b63073192635d4dd75ec857e59c5beccf89a4b760c7a1cfe747d5f) |
+| Investor buys 5 shares (permit + buy, one transaction) | [`0xbe6f4be3…fb3a`](https://sepolia.basescan.org/tx/0xbe6f4be3ec9459d9459408fe0fe0fa0686db28b70cf5abbea7cc2aa96124fb3a) |
+| Scheduled function pays an hour's "month" of rent (300 cUSD) to all holders | [`0xf29b74c8…d48d`](https://sepolia.basescan.org/tx/0xf29b74c88a729283783d03ba4edf80aa92bba9a535fe2b1a65efbacbf8d0d48d) |
+| Investor claims 1.4963 cUSD of rent | [`0xe6f05ad5…8572`](https://sepolia.basescan.org/tx/0xe6f05ad58ca10b3cf75b63322b64ebb11249499c3b64ffe471e7c02f8e308572) |
+
+In the app, a transfer of these shares to a wallet without KYC was refused before signing ("Recipient has no valid KYC"), straight from `detectTransferRestriction`.
+
 ## Security notes
 
 - Built on audited OpenZeppelin 5 modules (`ERC20`, `AccessControl`, `Pausable`, `ReentrancyGuard`, `SafeERC20`, `SafeCast`, `EnumerableSet`, `Ownable2Step`).
