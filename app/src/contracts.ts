@@ -11,9 +11,9 @@ export const ZERO: Address = "0x0000000000000000000000000000000000000000";
 
 /** Base Sepolia deployment (see the README's Deployments table). */
 export const ADDRESSES: Record<"registry" | "token" | "offering", Address> = {
-  registry: ZERO,
-  token: ZERO,
-  offering: ZERO,
+  registry: "0x0FcF141cbb209a2Ff45843ae778f40cc3a73593F",
+  token: "0xe92eD7bEBc8F186617fbD25b415d8942D8aF4c8D",
+  offering: "0x937b818E497DB8EbC5c83F3396e2a3486c7D93C3",
 };
 
 /** Rent and sale proceeds are paid in cUSD from the Canal project, and visitors get it from Canal's faucet. */

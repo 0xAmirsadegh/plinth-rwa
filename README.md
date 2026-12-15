@@ -112,7 +112,16 @@ forge script script/Deploy.s.sol --rpc-url base_sepolia \
 
 ## Deployments (Base Sepolia)
 
-_Filled in after deployment._
+All contracts are verified on Basescan and Sourcify.
+
+| Contract | Address |
+|---|---|
+| PlinthToken (ELMC) | [`0xe92eD7bEBc8F186617fbD25b415d8942D8aF4c8D`](https://sepolia.basescan.org/address/0xe92eD7bEBc8F186617fbD25b415d8942D8aF4c8D#code) |
+| PlinthOffering | [`0x937b818E497DB8EbC5c83F3396e2a3486c7D93C3`](https://sepolia.basescan.org/address/0x937b818E497DB8EbC5c83F3396e2a3486c7D93C3#code) |
+| IdentityRegistry | [`0x0FcF141cbb209a2Ff45843ae778f40cc3a73593F`](https://sepolia.basescan.org/address/0x0FcF141cbb209a2Ff45843ae778f40cc3a73593F#code) |
+| cUSD (payout and payment token, from Canal) | [`0x190F1B0200b7aC3a288E5bA24F021F7F71640e5D`](https://sepolia.basescan.org/address/0x190F1B0200b7aC3a288E5bA24F021F7F71640e5D#code) |
+
+Offering: 8,000 shares at 5 cUSD, open for 365 days. The issuer's treasury holds the other 2,000 shares. The first month's rent (300 cUSD) was [distributed at deployment](https://sepolia.basescan.org/tx/0xe683419f340728c8085c7ba006f50ad660c001de2f98fa85e57e35eb14dbb0fc).
 
 ## Security notes
 
