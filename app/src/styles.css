@@ -165,7 +165,7 @@ h1, h2, h3, p { margin: 0; }
 
 /* Plinth: serif display type */
 .hero h1, .section-head h2, .card-head h3, .card > h3, .feature h3, .step-body h3, .brand-name { font-family: var(--display); }
-.hero h1 { font-weight: 600; letter-spacing: -0.03em; max-width: 10ch; font-variation-settings: "opsz" 144; }
+.hero h1 { font-weight: 600; letter-spacing: -0.01em; word-spacing: 0.05em; max-width: 12ch; font-variation-settings: "opsz" 72; }
 .section-head h2 { font-weight: 600; letter-spacing: -0.02em; }
 .card-head h3, .step-body h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
 .feature h3 { font-weight: 600; font-size: 19px; }

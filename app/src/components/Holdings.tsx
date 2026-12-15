@@ -18,7 +18,7 @@ export function Income() {
   const tx = useTx();
   const now = Math.floor(useNow(1000) / 1000);
 
-  const ownership = property.totalSupply > 0n ? Number((investor.shares * 1_000_000n) / property.totalSupply) / 10_000 : 0;
+  const ownership = property.totalSupply > 0n ? (Number(investor.shares) * 100) / Number(property.totalSupply) : 0;
   const nextPayout = 3600 - (now % 3600);
   const perShareMonth = property.totalSupply > 0n ? (PROPERTY.monthlyRent * 1e6) / Number(property.totalSupply) : 0;
   const yourMonth = perShareMonth * Number(investor.shares);
@@ -37,7 +37,7 @@ export function Income() {
           </div>
           <div>
             <dt>Ownership</dt>
-            <dd className="big">{ownership.toLocaleString("en-US", { maximumFractionDigits: 2 })}%</dd>
+            <dd className="big">{ownership.toFixed(2)}%</dd>
           </div>
           <div>
             <dt>Rent per month</dt>
@@ -74,7 +74,7 @@ export function Income() {
         </button>
         <TxStatus tx={tx} doneText="Rent sent to your wallet." />
         <p className="muted small">
-          {property.distributionCount.toString()} payouts so far, {fmt(property.totalDistributed, 6, 0)} cUSD in total
+          {property.distributionCount.toString()} {property.distributionCount === 1n ? "payout" : "payouts"} so far, {fmt(property.totalDistributed, 6, 0)} cUSD in total
           {property.lastDistributionAt > 0 && `, last on ${dateTime(property.lastDistributionAt)}`}.
         </p>
       </article>
@@ -151,12 +151,12 @@ export function CapTable() {
       <header className="card-head">
         <h3>Cap table</h3>
         <p className="muted">
-          {property.holderCount.toString()} holders of {total.toString()} shares issued. Read from the token, no database.
+          {property.holderCount.toString()} {property.holderCount === 1n ? "holder" : "holders"} of {Number(total).toLocaleString("en-US")} shares issued. Read from the token, no database.
         </p>
       </header>
       <ul className="cap-list">
         {rows.slice(0, 12).map((row) => {
-          const pct = total > 0n ? Number((row.shares * 10_000n) / total) / 100 : 0;
+          const pct = total > 0n ? (Number(row.shares) * 100) / Number(total) : 0;
           const bar = Number((row.shares * 1_000n) / (largest || 1n)) / 10;
           const me = !!address && row.account.toLowerCase() === address.toLowerCase();
           return (
@@ -169,7 +169,7 @@ export function CapTable() {
                 <span style={{ width: `${Math.max(bar, 1)}%` }} />
               </span>
               <span className="cap-num">
-                {row.shares.toString()} <span className="muted">· {pct.toFixed(2)}%</span>
+                {Number(row.shares).toLocaleString("en-US")} <span className="muted">· {pct.toFixed(2)}%</span>
               </span>
             </li>
           );

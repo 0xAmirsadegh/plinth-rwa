@@ -42,7 +42,7 @@ export default function App() {
             <div>
               <dt>Offering sold</dt>
               <dd>
-                {pctSold}% <span>of {property.sharesForSale.toString()} shares</span>
+                {pctSold}% <span>of {Number(property.sharesForSale).toLocaleString("en-US")} shares</span>
               </dd>
             </div>
             <div>
@@ -111,8 +111,8 @@ export default function App() {
               <span style={{ width: `${Math.max(soldRatio * 100, 0.5)}%` }} />
             </div>
             <p className="muted small">
-              {property.sharesSold.toString()} of {property.sharesForSale.toString()} shares sold to{" "}
-              {property.holderCount > 0n ? (property.holderCount - 1n).toString() : "0"} investors. Every lit window on
+              {Number(property.sharesSold).toLocaleString("en-US")} of {Number(property.sharesForSale).toLocaleString("en-US")} shares sold to{" "}
+              {property.buyerCount.toString()} {property.buyerCount === 1n ? "investor" : "investors"}. Every lit window on
               the facade above is one apartment's worth of shares sold.
             </p>
           </div>

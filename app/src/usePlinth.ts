@@ -23,6 +23,7 @@ export function useProperty() {
       { ...token, functionName: "lockupPeriod" },
       { ...token, functionName: "holders", args: [0n, 50n] },
       { ...registry, functionName: "investorCount" },
+      { ...offering, functionName: "buyerCount" },
     ],
     query: { enabled: DEPLOYED, refetchInterval: 20_000 },
   });
@@ -43,6 +44,7 @@ export function useProperty() {
     lockupPeriod: Number(r(data, 12, 0n)),
     capTable: holders[0].map((account, i) => ({ account, shares: holders[1][i] })),
     investorCount: r(data, 14, 0n),
+    buyerCount: r(data, 15, 0n),
   };
 }
 
